@@ -1665,6 +1665,14 @@
         "difficulty": 5
       },
       {
+        "slug": "forth",
+        "name": "Forth",
+        "uuid": "e60757f0-e98f-4cd3-8d07-2a7e90b769d0",
+        "practices": [],
+        "prerequisites": [],
+        "difficulty": 6
+      },
+      {
         "slug": "robot-simulator",
         "name": "Robot Simulator",
         "uuid": "e4b19962-ebc1-4f12-9ac8-45f17faeaa55",

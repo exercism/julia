@@ -1,0 +1,3 @@
+function evaluate(instructions)
+
+end
