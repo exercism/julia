@@ -1,0 +1,28 @@
+{%- import "generator_macros.j2" as macros with context -%}
+{{ macros.canonical_ref() }}
+
+{{ macros.header() }}
+{%- macro test_case(case) %}
+{%- if case["cases"] %}
+    @testset "{{ case["description"] }}" begin
+    {%- for subcase in case["cases"] %}
+        {{ test_case(subcase) }}
+    {% endfor %}
+    end
+{%- else %}
+    @testset "{{ case["description"] }}" begin
+    {%- if case["property"] == "evaluateBoth" %}
+        @test evaluate({{ macros.julia_vector(case["input"]["instructionsFirst"]) }}) == {{ macros.julia_vector(case["expected"][0]) }}
+        @test evaluate({{ macros.julia_vector(case["input"]["instructionsSecond"]) }}) == {{ macros.julia_vector(case["expected"][1]) }}
+    {%- elif case is error_case %}
+        @test_throws {{ "DivideError" if case["expected"]["error"] == "divide by zero" else "ErrorException" }} evaluate({{ macros.julia_vector(case["input"]["instructions"]) }})
+    {%- else %}
+        @test evaluate({{ macros.julia_vector(case["input"]["instructions"]) }}) == {{ macros.julia_vector(case["expected"]) }}
+    {%- endif %}
+    end
+{%- endif %}
+{%- endmacro %}
+{% for case in cases %}
+    {{ test_case(case) }}
+{% endfor %}
+end
