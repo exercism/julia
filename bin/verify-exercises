@@ -32,7 +32,9 @@ run_tests() {
     # Runs from within the (temporary) exercise directory, where the example
     # has already been copied over the stub. The track's tests don't use
     # @test_skip, so no unskipping is needed.
-    julia --startup-file=no runtests.jl
+    # Use every available thread, so exercises such as
+    # parallel-letter-frequency can test multithreaded solutions.
+    julia --startup-file=no --threads=auto runtests.jl
 }
 
 verify_exercise() {

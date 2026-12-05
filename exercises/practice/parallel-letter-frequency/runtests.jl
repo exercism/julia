@@ -82,24 +82,24 @@ include("parallel-letter-frequency.jl")
             Dict('a' => 50, 'b' => 100, 'c' => 150)
     end
 
-    @testset "parallelism test" begin
-        global function calculate_frequencies(text::String)
-            thread = Dict{Char,Int}()
-            for c in lowercase.(filter(isletter, text))
-                thread[c] = Threads.threadid()
+    @testset "uses different threads" begin
+        @test begin
+            global function calculate_frequencies(text::String)
+                sleep(1e-6)
+                Dict(only(text) => Threads.threadid())
             end
-            thread
+            calculate_frequencies(repeat(["a"], 50))['a'] > 50
         end
-        @test calculate_frequencies(["abbccc", "abbccc", "abbccc", "abbccc", "abbccc",
-            "abbccc", "abbccc", "abbccc", "abbccc", "abbccc",
-            "abbccc", "abbccc", "abbccc", "abbccc", "abbccc",
-            "abbccc", "abbccc", "abbccc", "abbccc", "abbccc",
-            "abbccc", "abbccc", "abbccc", "abbccc", "abbccc",
-            "abbccc", "abbccc", "abbccc", "abbccc", "abbccc",
-            "abbccc", "abbccc", "abbccc", "abbccc", "abbccc",
-            "abbccc", "abbccc", "abbccc", "abbccc", "abbccc",
-            "abbccc", "abbccc", "abbccc", "abbccc", "abbccc",
-            "abbccc", "abbccc", "abbccc", "abbccc", "abbccc"])['a'] >
-            50
+    end
+
+    @testset "executes concurrently" begin
+        @test begin
+            global function calculate_frequencies(text::String)
+                sleep(rand([1e-6, 5e-6]))
+                Dict(only(text) => Int(1e6time()))
+            end
+            timestamps = collect(calculate_frequencies(string.('a':'z')))
+            sort!(timestamps) != sort(timestamps, by=last)
+        end
     end
 end
