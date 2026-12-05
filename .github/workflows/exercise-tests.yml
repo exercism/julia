@@ -35,7 +35,7 @@ jobs:
         run: julia --color=yes --project -e "using Pkg; Pkg.instantiate()"
 
       - name: Test exercises
-        run: julia --color=yes --project runtests.jl
+        run: julia --color=yes --project --threads=auto runtests.jl
 
   test-runner:
     name: Julia Test Runner
