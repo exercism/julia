@@ -92,6 +92,8 @@ include("parallel-letter-frequency.jl")
         end
     end
 
+    # If running tests locally, use `julia -t auto runtests.jl`.
+    # Julia starts single-threaded by default, and this test will then fail.
     @testset "executes concurrently" begin
         @test begin
             global function calculate_frequencies(text::String)
