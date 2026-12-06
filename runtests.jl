@@ -40,14 +40,14 @@ include("eachexercise.jl")
             # so we define our own.
             @eval m include(s) = Base.include($m, $example_path)
             running_in_gha || @info "[$(uppercase(exercise_type))] Testing $exercise"
-            if haskey(cfg["files"], "auxiliary")
-                for aux_file in cfg["files"]["auxiliary"]
-                    Base.include(m, joinpath(exercise_path, aux_file))
+            if haskey(cfg["files"], "invalidator")
+                for invalidator_file in cfg["files"]["invalidator"]
+                    Base.include(m, joinpath(exercise_path, invalidator_file))
                 end
             end
             if haskey(cfg["files"], "editor")
-                for aux_file in cfg["files"]["editor"]
-                    Base.include(m, joinpath(exercise_path, aux_file))
+                for editor_file in cfg["files"]["editor"]
+                    Base.include(m, joinpath(exercise_path, editor_file))
                 end
             end
             Base.include(m, joinpath(exercise_path, "runtests.jl"))

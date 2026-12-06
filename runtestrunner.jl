@@ -24,17 +24,17 @@ eachexercise(ARGS) do exercise, exercise_type, exercise_path, example_path
     tmp = mktempdir(; prefix="jl_$(exercise)_")
     cp(example_path, joinpath(tmp, solution_file))
 
-    # Copy auxiliary files to temporary directory
-    if haskey(meta_cfg["files"], "auxiliary")
-        for aux_file in meta_cfg["files"]["auxiliary"]
-            cp(joinpath(exercise_path, aux_file), joinpath(tmp, aux_file))
+    # Copy invalidator files to temporary directory
+    if haskey(meta_cfg["files"], "invalidator")
+        for invalidator_file in meta_cfg["files"]["invalidator"]
+            cp(joinpath(exercise_path, invalidator_file), joinpath(tmp, invalidator_file))
         end
     end
 
     # Copy editor files to temporary directory
     if haskey(meta_cfg["files"], "editor")
-        for aux_file in meta_cfg["files"]["editor"]
-            cp(joinpath(exercise_path, aux_file), joinpath(tmp, aux_file))
+        for editor_file in meta_cfg["files"]["editor"]
+            cp(joinpath(exercise_path, editor_file), joinpath(tmp, editor_file))
         end
     end
 
