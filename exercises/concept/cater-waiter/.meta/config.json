@@ -12,7 +12,7 @@
     "exemplar": [
       ".meta/exemplar.jl"
     ],
-    "auxiliary": [
+    "invalidator": [
       "sets_categories_data.jl"
     ]
   },

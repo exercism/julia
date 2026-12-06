@@ -120,7 +120,7 @@ If helper files are needed, `.meta/config.json` should then take an entry under 
   },
 ```
 
-2. If the file is *not* meant to be visible to the student (e.g. [Cater Waiter](https://github.com/exercism/julia/tree/main/exercises/concept/cater-waiter)), use `auxiliary`:
+2. If the file is *not* meant to be visible to the student (e.g. [Cater Waiter](https://github.com/exercism/julia/tree/main/exercises/concept/cater-waiter)), use `invalidator`:
 
 ```json
   "files": {
@@ -133,7 +133,7 @@ If helper files are needed, `.meta/config.json` should then take an entry under 
     "example": [
       ".meta/example.jl"
     ],
-    "auxiliary": [
+    "invalidator": [
       "testtools.jl"
     ]
   },
