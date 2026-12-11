@@ -1,0 +1,22 @@
+{
+  "authors": [
+    "SaschaMann",
+    "cmcaine"
+  ],
+  "files": {
+    "solution": [
+      "leap.jl"
+    ],
+    "test": [
+      "runtests.jl"
+    ],
+    "exemplar": [
+      ".meta/exemplar.jl"
+    ]
+  },
+  "language_versions": "≥1.0",
+  "forked_from": [
+    "v2/leap"
+  ],
+  "blurb": "Learn about arithmetic operators and boolean expressions by searching for leap years."
+}
