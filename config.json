@@ -543,6 +543,14 @@
         "concepts": [],
         "prerequisites": [],
         "status": "deprecated"
+      },
+      {
+        "slug": "old-leap",
+        "name": "Old Leap",
+        "uuid": "f2f696e6-8a6a-4c8c-ae0b-d940d8579905",
+        "concepts": [],
+        "prerequisites": [],
+        "status": "deprecated"
       }
     ],
     "practice": [
